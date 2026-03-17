@@ -1,0 +1,5 @@
+resources:
+  - collector.yaml
+  - instrumentation.yaml
+  - agent.yaml
+  - clickstack.yaml
