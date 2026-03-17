@@ -21,7 +21,7 @@ kubectl apply -f https://github.com/open-telemetry/opentelemetry-operator/releas
 We will need to build an extended autoinstrumentation image with additional dependencies. See [autoinstrumentation/requirements.txt](autoinstrumentation/requirements.txt) for details.
 
 ```sh
-cd autoinstrumentation && docker build -t tomaspilar/trivia-autoinstrumentation .
+docker build -t tomaspilar/trivia-autoinstrumentation autoinstrumentation
 ```
 
 Push to repository
@@ -35,7 +35,7 @@ docker push tomaspilar/trivia-autoinstrumentation
 Build the Trivia agent, local image suffices here
 
 ```sh
-cd trivia_agent && docker build -t trivia-agent .
+docker build -t trivia-agent trivia_agent
 ```
 
 ## Deploy
@@ -56,7 +56,7 @@ kubectl apply -k infra
 Port forward the following services to probe the agent and look at the results:
 
 - Agent - port 8000
-- ClickStack UI - port 8080
+- HyperDX UI (ClickStack) - port 8080
 
 ## Test
 
